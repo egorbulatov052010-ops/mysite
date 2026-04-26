@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Ответ ИИ — RaceHelper{% endblock %}
+
+{% block content %}
+    <div class="result-nav">
+        <a href="/" class="btn">← Задать новый вопрос</a>
+    </div>
+
+    <div class="card question-card">
+        <h3>❓ Вопрос{% if name %} от {{ name }}{% endif %}:</h3>
+        <p>{{ question }}</p>
+        {% if series %}
+        <span class="badge">🏁 {{ series }}</span>
+        {% endif %}
+    </div>
+
+    <div class="card answer-card">
+        <h3>🤖 Ответ ИИ-помощника:</h3>
+        <div class="answer-text">
+            {{ answer | replace('\n', '<br>') | safe }}
+        </div>
+    </div>
+
+    <div class="result-nav">
+        <a href="/" class="btn">← Задать ещё вопрос</a>
+    </div>
+{% endblock %}

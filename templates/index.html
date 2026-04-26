@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Анкета фаната — RaceHelper AI{% endblock %}
+
+{% block content %}
+    <h2>📋 Анкета фаната гонок</h2>
+    <p>Заполни, чтобы ИИ-помощник знал твои предпочтения и давал персонализированные ответы!</p>
+
+    {% if error %}
+    <div class="error">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form action="/ask" method="POST">
+        <!-- Секция: О себе -->
+        <fieldset>
+            <legend>👤 О себе</legend>
+
+            <label>Имя пилота или название команды:</label>
+            <input type="text" name="name" placeholder="Например: Макс Фанатов">
+
+            <label>Уровень погружения:</label>
+            <select name="experience">
+                <option value="">-- Выбери --</option>
+                <option value="новичок">🔰 Новичок (только начал смотреть)</option>
+                <option value="любитель">🏎️ Любитель (смотрю регулярно)</option>
+                <option value="эксперт">🏆 Эксперт (знаю все составы и тактики)</option>
+                <option value="профи">🔧 Профи (участвую в симрейсинге)</option>
+            </select>
+        </fieldset>
+
+        <!-- Секция: Предпочтения -->
+        <fieldset>
+            <legend>🏁 Гоночные предпочтения</legend>
+
+            <label>Любимая гоночная серия:</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item">
+                    <input type="radio" name="series" value="F1"> 🏎️ Формула-1
+                </label>
+                <label class="checkbox-item">
+                    <input type="radio" name="series" value="WEC"> 🏆 WEC (гонки на выносливость)
+                </label>
+                <label class="checkbox-item">
+                    <input type="radio" name="series" value="WRC"> 🚗 WRC (ралли)
+                </label>
+                <label class="checkbox-item">
+                    <input type="radio" name="series" value="FormulaE"> ⚡ Формула-E
+                </label>
+                <label class="checkbox-item">
+                    <input type="radio" name="series" value="IndyCar">  IndyCar
+                </label>
+                <label class="checkbox-item">
+                    <input type="radio" name="series" value="other"> 🏍️ Другое
+                </label>
+            </div>
+
+            <label>Любимая команда или пилот:</label>
+            <input type="text" name="team" placeholder="Например: Ferrari, Red Bull, Toyota, Калле Рованперя...">
+        </fieldset>
+
+        <!-- Секция: Вопрос к ИИ -->
+        <fieldset class="question-section">
+            <legend>🤖 Задай вопрос ИИ-помощнику</legend>
+
+            <label>Что хочешь узнать?</label>
+            <textarea
+                name="question"
+                rows="4"
+                placeholder="Примеры вопросов:
+• Когда ближайшая гонка F1 и во сколько начало по Москве?
+• Кто выиграл 24 часа Ле-Мана в прошлом году?
+• Какое расписание этапов WRC на этот год?
+• Объясни, чем отличаются классы Hypercar и LMP2
+• Какие команды участвуют в Формуле-E?"
+                required
+            ></textarea>
+
+            <button type="submit" class="btn">🤖 Спросить ИИ-помощника</button>
+        </fieldset>
+    </form>
+
+    <!-- Блок с горячей информацией -->
+    <div class="info-cards">
+        <div class="info-card">
+            <h3>🏎️ F1: Ближайший этап</h3>
+            <p><strong>Гран-при Майами</strong></p>
+            <p>📅 1-3 Мая 2026</p>
+            <p>⏰ Гонка: 23:00 МСК</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🏆 WEC: Следующая гонка</h3>
+            <p><strong>6 часов Спа</strong></p>
+            <p>📅 Май 2026</p>
+            <p> Спа-Франкоршам</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🚗 WRC: Следующий этап</h3>
+            <p><strong>Ралли Португалии</strong></p>
+            <p>📅 Май 2026</p>
+            <p> Гравийные допы</p>
+        </div>
+    </div>
+{% endblock %}
