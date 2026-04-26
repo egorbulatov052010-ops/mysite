@@ -94,5 +94,3 @@ def ask():
 @app.errorhandler(404)
 def page_not_found(e):
     return '<h1>🏎️ 404</h1><p>Поворот не туда! <a href="/">На трассу</a></p>', 404
-if __name__ == '__main__':
-    app.run(debug=True)
